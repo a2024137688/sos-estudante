@@ -1,3 +1,18 @@
+/* Cores do site */
+:root {
+    --verde-escuro: #244d3b;    /* cabeçalho, rodapé, títulos */
+    --verde-claro: #e7eee5;     /* fundos de secções */
+    --bege: #f4f1ea;            /* cartões, ingredientes */
+    --creme: #faf8f4;           /* fundo da página */
+    --branco: #ffffff;
+    --texto: #26332b;           /* cor do texto */
+    --laranja: #c65b36;         /* botões */
+    --laranja-escuro: #a74628;  /* botões com o rato por cima */
+    --amarelo: #f4c77a;         /* links do menu com o rato por cima */
+    --cinzento: #cccccc;        /* borda da pesquisa */
+    --sombra: rgba(0, 0, 0, 0.08);
+}
+
 
 /* Estilo geral */
 * {
@@ -8,15 +23,15 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #faf8f4;
-    color: #26332b;
+    background-color: var(--creme);
+    color: var(--texto);
     line-height: 1.6;
 }
 
 /* Cabeçalho */
 header {
-    background-color: #244d3b;
-    color: white;
+    background-color: var(--verde-escuro);
+    color: var(--branco);
     padding: 25px;
     text-align: center;
 }
@@ -34,13 +49,13 @@ nav {
 }
 
 nav a {
-    color: white;
+    color: var(--branco);
     text-decoration: none;
     font-weight: bold;
 }
 
 nav a:hover {
-    color: #f4c77a;
+    color: var(--amarelo);
 }
 
 /* Secções */
@@ -50,7 +65,7 @@ main section {
 }
 
 main section:first-child {
-    background-color: #e7eee5;
+    background-color: var(--verde-claro);
     padding: 100px 20px;
 }
 
@@ -61,8 +76,8 @@ h2 {
 
 /* Botões das categorias */
 button {
-    background-color: #c65b36;
-    color: white;
+    background-color: var(--laranja);
+    color: var(--branco);
     border: none;
     border-radius: 8px;
     padding: 14px 25px;
@@ -72,40 +87,40 @@ button {
 }
 
 button:hover {
-    background-color: #a74628;
+    background-color: var(--laranja-escuro);
 }
 
 /* Receitas */
 #receitas {
-    background-color: #fff;
+    background-color: var(--branco);
 }
 
 article {
     display: inline-block;
     vertical-align: top;
-    background-color: #f4f1ea;
+    background-color: var(--bege);
     width: 260px;
     min-height: 130px;
     margin: 15px;
     padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 12px var(--sombra);
 }
 
 article h3 {
     margin-bottom: 12px;
-    color: #244d3b;
+    color: var(--verde-escuro);
 }
 
 /* Sobre o projeto */
 #sobre {
-    background-color: #e7eee5;
+    background-color: var(--verde-claro);
 }
 
 /* Rodapé */
 footer {
-    background-color: #244d3b;
-    color: white;
+    background-color: var(--verde-escuro);
+    color: var(--branco);
     padding: 25px;
     text-align: center;
 }
@@ -143,7 +158,7 @@ footer {
     max-width: 450px;
     padding: 14px;
     margin: 20px 0;
-    border: 1px solid #ccc;
+    border: 1px solid var(--cinzento);
     border-radius: 8px;
     font-size: 16px;
 }
@@ -151,7 +166,7 @@ footer {
 /* Destaque da barra quando selecionada */
 #pesquisa:focus {
     outline: none;
-    border-color: #244d3b;
+    border-color: var(--verde-escuro);
 }
 
 /* Organização dos filtros */
@@ -166,8 +181,8 @@ footer {
 /* Botão para visualizar receitas */
 .botao-receita {
     display: inline-block;
-    background-color: #c65b36;
-    color: white;
+    background-color: var(--laranja);
+    color: var(--branco);
     text-decoration: none;
     padding: 14px 25px;
     border-radius: 8px;
@@ -176,7 +191,7 @@ footer {
 }
 
 .botao-receita:hover {
-    background-color: #a74628;
+    background-color: var(--laranja-escuro);
 }
 
 
@@ -188,7 +203,7 @@ footer {
 
 /* Ingredientes da receita */
 .ingredientes {
-    background-color: #f4f1ea;
+    background-color: var(--bege);
     max-width: 800px;
     margin: 30px auto;
     padding: 30px;
@@ -197,7 +212,7 @@ footer {
 }
 
 .ingredientes h2 {
-    color: #244d3b;
+    color: var(--verde-escuro);
     text-align: center;
 }
 
@@ -211,7 +226,7 @@ footer {
 
 /* Modo de preparação */
 .preparacao {
-    background-color: #e7eee5;
+    background-color: var(--verde-claro);
     max-width: 800px;
     margin: 30px auto;
     padding: 30px;
@@ -220,7 +235,7 @@ footer {
 }
 
 .preparacao h2 {
-    color: #244d3b;
+    color: var(--verde-escuro);
     text-align: center;
 }
 
@@ -251,7 +266,7 @@ footer {
     height: auto;
     border-radius: 12px;
     margin-top: 25px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px var(--sombra);
 }
 
 
@@ -259,7 +274,7 @@ footer {
 .cartao-receita {
     width: 280px;
     padding: 15px;
-    background-color: #f4f1ea;
+    background-color: var(--bege);
     border-radius: 12px;
     text-align: center;
     overflow: hidden;
@@ -276,14 +291,14 @@ footer {
 
 /* Apresentação da página inicial */
 .apresentacao {
-    background-color: #e7eee5;
+    background-color: var(--verde-claro);
     padding: 100px 20px;
     text-align: center;
 }
 
 .apresentacao h2 {
     font-size: 38px;
-    color: #244d3b;
+    color: var(--verde-escuro);
     margin-bottom: 20px;
 }
 
@@ -314,7 +329,7 @@ footer {
 #rapidas,
 #sem-forno,
 #fim-mes {
-    background-color: #f4f1ea;
+    background-color: var(--bege);
     max-width: 900px;
     margin: 30px auto;
     padding: 40px 25px;
@@ -326,7 +341,7 @@ footer {
 #rapidas h2,
 #sem-forno h2,
 #fim-mes h2 {
-    color: #244d3b;
+    color: var(--verde-escuro);
 }
 
 #ate5 p,
