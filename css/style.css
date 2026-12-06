@@ -58,6 +58,13 @@ nav a:hover {
     color: var(--amarelo);
 }
 
+/*Link da página atual em destaque no menu */
+nav a.ativo {
+    color: var(--amarelo);
+    border-bottom: 2px solid var(--amarelo);
+    padding-bottom: 4px;
+}
+
 /* Secções */
 main section {
     padding: 60px 20px;
@@ -352,3 +359,20 @@ footer {
 }
 
 
+
+/* Caixas da página Sobre o projeto */
+.caixa-sobre {
+    background-color: var(--bege);
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.caixa-sobre h2 {
+    color: var(--verde-escuro);
+}
+
+.caixa-sobre ul {
+    list-style-position: inside;
+}
