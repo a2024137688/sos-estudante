@@ -5,7 +5,7 @@
 // Link do menu que fica em destaque (usado no inc/header.php)
 $paginaAtual = 'sobre';
 ?>
-<!DOCTYPE php?>
+<!DOCTYPE html>
 <html lang="pt">
 
 <head>
