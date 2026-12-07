@@ -45,32 +45,56 @@
 
     <main>
 
-        <section>
-            <h1>Wrap de Frango</h1>
-            <p>Fácil | 20 minutos | 4,20 € | Sem forno</p>
+        <!-- Topo da receita: fotografia à esquerda, informação à direita -->
+        <section class="receita-topo">
 
-            <img src="img/wrap-frango.jpg"
-                 alt="Wrap de frango"
-                 class="imagem-receita">
-        </section>
+            <!-- Link para voltar, no topo da página -->
+            <a href="receitas.html" class="voltar">&larr; Voltar às receitas</a>
 
-        <section class="ingredientes">
-            <h2>Ingredientes</h2>
+            <div class="receita-colunas">
 
-            <ul>
-                <li>1 tortilha para wrap</li>
-                <li>100 g de peito de frango</li>
-                <li>2 folhas de alface</li>
-                <li>2 rodelas de tomate</li>
-                <li>Queijo mozzarella ralado a gosto</li>
-                <li>Sumo de lima a gosto</li>
-            </ul>
+                <!-- Coluna da esquerda: fotografia -->
+                <img src="img/wrap-frango.jpg"
+                     alt="Wrap de frango"
+                     class="imagem-receita">
+
+                <!-- Coluna da direita: título, etiquetas e ingredientes -->
+                <div class="receita-info">
+
+                    <h1>Wrap de Frango</h1>
+
+                    <!-- Informação rápida em etiquetas -->
+                    <p class="etiquetas">
+                        <span class="etiqueta">Fácil</span>
+                        <span class="etiqueta">20 min</span>
+                        <span class="etiqueta">4,20 €</span>
+                        <span class="etiqueta">Sem forno</span>
+                    </p>
+
+                    <!-- Caixa dos ingredientes -->
+                    <div class="receita-ingredientes">
+                        <h2>Ingredientes</h2>
+
+                        <ul>
+                            <li>1 tortilha para wrap</li>
+                            <li>100 g de peito de frango</li>
+                            <li>2 folhas de alface</li>
+                            <li>2 rodelas de tomate</li>
+                            <li>Queijo mozzarella ralado a gosto</li>
+                            <li>Sumo de lima a gosto</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
         </section>
 
         <section class="preparacao">
             <h2>Modo de preparação</h2>
 
-            <ol>
+            <ol class="passos">
                 <li>Grelhar o peito de frango até ficar bem cozinhado.</li>
                 <li>Cortar o frango em pequenas tiras.</li>
                 <li>Colocar a tortilha num prato.</li>

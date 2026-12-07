@@ -45,32 +45,56 @@
 
     <main>
 
-        <section>
-            <h1>Arroz Salteado com Legumes</h1>
-            <p>Fácil | 15 minutos | 2,80 € | Sem forno</p>
+        <!-- Topo da receita: fotografia à esquerda, informação à direita -->
+        <section class="receita-topo">
 
-            <img src="img/arroz-salteado.jpg"
-                 alt="Arroz salteado com legumes"
-                 class="imagem-receita">
-        </section>
+            <!-- Link para voltar, no topo da página -->
+            <a href="receitas.html" class="voltar">&larr; Voltar às receitas</a>
 
-        <section class="ingredientes">
-            <h2>Ingredientes</h2>
+            <div class="receita-colunas">
 
-            <ul>
-                <li>1 chávena de arroz cozido</li>
-                <li>1 chávena de legumes variados</li>
-                <li>1 ovo</li>
-                <li>1 dente de alho</li>
-                <li>1 colher de sopa de azeite</li>
-                <li>Sal e pimenta a gosto</li>
-            </ul>
+                <!-- Coluna da esquerda: fotografia -->
+                <img src="img/arroz-salteado.jpg"
+                     alt="Arroz salteado com legumes"
+                     class="imagem-receita">
+
+                <!-- Coluna da direita: título, etiquetas e ingredientes -->
+                <div class="receita-info">
+
+                    <h1>Arroz Salteado com Legumes</h1>
+
+                    <!-- Informação rápida em etiquetas -->
+                    <p class="etiquetas">
+                        <span class="etiqueta">Fácil</span>
+                        <span class="etiqueta">15 min</span>
+                        <span class="etiqueta">2,80 €</span>
+                        <span class="etiqueta">Sem forno</span>
+                    </p>
+
+                    <!-- Caixa dos ingredientes -->
+                    <div class="receita-ingredientes">
+                        <h2>Ingredientes</h2>
+
+                        <ul>
+                            <li>1 chávena de arroz cozido</li>
+                            <li>1 chávena de legumes variados</li>
+                            <li>1 ovo</li>
+                            <li>1 dente de alho</li>
+                            <li>1 colher de sopa de azeite</li>
+                            <li>Sal e pimenta a gosto</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
         </section>
 
         <section class="preparacao">
             <h2>Modo de preparação</h2>
 
-            <ol>
+            <ol class="passos">
                 <li>Picar o alho e preparar os legumes.</li>
                 <li>Aquecer o azeite numa frigideira.</li>
                 <li>Adicionar o alho e os legumes.</li>

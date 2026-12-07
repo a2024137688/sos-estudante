@@ -582,3 +582,123 @@ h2 {
     border-radius: 12px;
     background-color: var(--bege);
 }
+
+
+/* ===== Página de cada receita ===== */
+
+/* Topo da receita: menos espaço do que as outras secções iniciais
+   ("main section" é preciso para ganhar à regra "main section:first-child") */
+main section.receita-topo {
+    padding: 40px 20px 60px;
+    text-align: left;
+}
+
+/* Link "← Voltar às receitas" no topo */
+.voltar {
+    display: block;
+    max-width: var(--largura);
+    margin: 0 auto 25px;
+    color: var(--verde-escuro);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.voltar:hover {
+    color: var(--laranja);
+}
+
+/* Duas colunas no computador: fotografia | informação */
+.receita-colunas {
+    max-width: var(--largura);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+/* A fotografia ocupa a coluna toda, sempre com o mesmo formato */
+.receita-colunas .imagem-receita {
+    max-width: 100%;
+    margin-top: 0;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.receita-info h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+/* Etiquetas brancas, para se verem no fundo verde-claro */
+.receita-info .etiqueta {
+    background-color: var(--branco);
+}
+
+/* Caixa branca dos ingredientes, com o texto alinhado à esquerda */
+.receita-ingredientes {
+    margin-top: 25px;
+    padding: 25px 30px;
+    background-color: var(--branco);
+    border-radius: 12px;
+}
+
+.receita-ingredientes h2 {
+    font-size: 22px;
+    color: var(--verde-escuro);
+    margin-bottom: 10px;
+}
+
+.receita-ingredientes ul {
+    padding-left: 20px;
+}
+
+.receita-ingredientes li {
+    margin-bottom: 6px;
+}
+
+/* No telemóvel: uma só coluna (fotografia em cima, informação em baixo) */
+@media (max-width: 800px) {
+    .receita-colunas {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .receita-info h1 {
+        font-size: 28px;
+    }
+}
+
+/* Passos da preparação com o número num círculo verde */
+.passos {
+    list-style: none;          /* tira os números normais da lista */
+    counter-reset: passo;      /* cria um contador chamado "passo" */
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.passos li {
+    counter-increment: passo;  /* soma 1 ao contador em cada passo */
+    position: relative;
+    min-height: 40px;
+    margin-bottom: 20px;
+    padding-left: 60px;
+    text-align: left;
+}
+
+/* O círculo com o número do passo */
+.passos li::before {
+    content: counter(passo);
+    position: absolute;
+    left: 0;
+    top: -4px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--verde-escuro);
+    color: var(--branco);
+    font-weight: 700;
+}

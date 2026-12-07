@@ -45,25 +45,49 @@
 
     <main>
 
-        <section>
-            <h1>Massa de Atum</h1>
-            <p>Fácil | 15 minutos | 3,50 € | Sem forno</p>
-            <img src="img/massa-atum.png"
-                alt="Prato de massa com atum"
-                class="imagem-receita">
-        </section>
+        <!-- Topo da receita: fotografia à esquerda, informação à direita -->
+        <section class="receita-topo">
 
-        <section class="ingredientes">
-            <h2>Ingredientes</h2>
+            <!-- Link para voltar, no topo da página -->
+            <a href="receitas.html" class="voltar">&larr; Voltar às receitas</a>
 
+            <div class="receita-colunas">
 
-            <ul>
-                <li>200 g de massa</li>
-                <li>1 lata de atum</li>
-                <li>100 g de tomate</li>
-                <li>30 g de queijo ralado</li>
-                <li>Sal e especiarias a gosto</li>
-            </ul>
+                <!-- Coluna da esquerda: fotografia -->
+                <img src="img/massa-atum.jpg"
+                     alt="Prato de massa com atum"
+                     class="imagem-receita">
+
+                <!-- Coluna da direita: título, etiquetas e ingredientes -->
+                <div class="receita-info">
+
+                    <h1>Massa de Atum</h1>
+
+                    <!-- Informação rápida em etiquetas -->
+                    <p class="etiquetas">
+                        <span class="etiqueta">Fácil</span>
+                        <span class="etiqueta">15 min</span>
+                        <span class="etiqueta">3,50 €</span>
+                        <span class="etiqueta">Sem forno</span>
+                    </p>
+
+                    <!-- Caixa dos ingredientes -->
+                    <div class="receita-ingredientes">
+                        <h2>Ingredientes</h2>
+
+                        <ul>
+                            <li>200 g de massa</li>
+                            <li>1 lata de atum</li>
+                            <li>100 g de tomate</li>
+                            <li>30 g de queijo ralado</li>
+                            <li>Sal e especiarias a gosto</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
         </section>
 
 
@@ -71,7 +95,7 @@
             <h2>Modo de preparação</h2>
 
 
-            <ol>
+            <ol class="passos">
                 <li>Cozer a massa em água com sal.</li>
                 <li>Escorrer o atum e preparar o tomate.</li>
                 <li>Misturar a massa com o atum e o tomate.</li>
