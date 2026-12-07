@@ -1,0 +1,15 @@
+/* ==========================================
+   CSS das páginas das categorias
+   (ate5.html, rapidas.html, sem-forno.html, fim-mes.html)
+   ========================================== */
+
+/* Número de receitas da categoria */
+.contagem-receitas {
+    display: inline-block;
+    background-color: var(--branco);
+    color: var(--verde-escuro);
+    font-weight: 600;
+    padding: 0.25rem 1rem;
+    border-radius: 1rem;
+    margin-top: 1rem;
+}
