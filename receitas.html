@@ -12,6 +12,7 @@
     <link rel="icon" href="img/logo.png" type="image/png">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/menu.js" defer></script>
+    <script src="js/pesquisa.js" defer></script>
 </head>
 
 <body>
@@ -58,30 +59,19 @@
         <section id="categorias">
             <h2>Encontra a receita ideal</h2>
 
-            <div class="filtros">
+            <!-- Pesquisa pelo nome da receita (js/pesquisa.js) -->
+            <input type="search" id="pesquisa"
+                   placeholder="Procurar receita, por exemplo: frango"
+                   aria-label="Procurar receita">
 
-                <a href="receitas.html#lista-receitas"
-                   class="botao-receita">
-                    Todas
-                </a>
-
-                <a href="ate5.html" class="botao-receita">
-                    Até 5 €
-                </a>
-
-                <a href="rapidas.html" class="botao-receita">
-                    15 minutos
-                </a>
-
-                <a href="sem-forno.html" class="botao-receita">
-                    Sem forno
-                </a>
-
-                <a href="fim-mes.html" class="botao-receita">
-                    Fim do mês
-                </a>
-
-            </div>
+            <!-- Categorias: "Todas" está em destaque porque é esta página -->
+            <nav class="filtros" aria-label="Categorias">
+                <a href="receitas.html" class="pilula ativo" aria-current="page">Todas</a>
+                <a href="ate5.html" class="pilula">Até 5 €</a>
+                <a href="rapidas.html" class="pilula">15 minutos</a>
+                <a href="sem-forno.html" class="pilula">Sem forno</a>
+                <a href="fim-mes.html" class="pilula">Fim do mês</a>
+            </nav>
         </section>
 
         <!-- Lista de todas as receitas -->
@@ -100,7 +90,10 @@
 
                     <h3>Massa de Atum</h3>
 
-                    <p>15 minutos | 3,50 €</p>
+                    <p class="etiquetas">
+                        <span class="etiqueta">15 min</span>
+                        <span class="etiqueta">3,50 €</span>
+                    </p>
 
                     <a href="receita.html" class="botao-receita">
                         Ver receita
@@ -117,7 +110,10 @@
 
                     <h3>Wrap de Frango</h3>
 
-                    <p>20 minutos | 4,20 €</p>
+                    <p class="etiquetas">
+                        <span class="etiqueta">20 min</span>
+                        <span class="etiqueta">4,20 €</span>
+                    </p>
 
                     <a href="wrap-frango.html" class="botao-receita">
                         Ver receita
@@ -134,7 +130,10 @@
 
                     <h3>Arroz Salteado</h3>
 
-                    <p>15 minutos | 2,80 €</p>
+                    <p class="etiquetas">
+                        <span class="etiqueta">15 min</span>
+                        <span class="etiqueta">2,80 €</span>
+                    </p>
 
                     <a href="arroz-salteado.html" class="botao-receita">
                         Ver receita
@@ -143,6 +142,12 @@
                 </article>
 
             </div>
+
+            <!-- Só aparece quando a pesquisa não encontra nada -->
+            <p id="sem-resultados" class="sem-resultados" hidden>
+                Não encontrámos nenhuma receita com esse nome.
+                Experimenta outra palavra.
+            </p>
 
         </section>
 

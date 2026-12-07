@@ -227,6 +227,7 @@ h2 {
     margin: 20px 0;
     border: 1px solid var(--cinzento);
     border-radius: 8px;
+    font-family: inherit;
     font-size: 16px;
 }
 
@@ -543,4 +544,41 @@ h2 {
 /* Botão por baixo das receitas em destaque */
 .botao-ver-todas {
     margin-top: 40px;
+}
+
+
+/* ===== Página de todas as receitas ===== */
+
+/* Garante que o atributo hidden esconde mesmo os elementos
+   (sem isto, o display: flex dos cartões ganhava) */
+[hidden] {
+    display: none !important;
+}
+
+/* Botões das categorias em forma de pílula.
+   A classe "ativo" destaca a categoria da página onde estamos. */
+.pilula {
+    display: inline-block;
+    padding: 8px 20px;
+    border: 2px solid var(--verde-escuro);
+    border-radius: 30px;
+    color: var(--verde-escuro);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.pilula:hover,
+.pilula.ativo {
+    background-color: var(--verde-escuro);
+    color: var(--branco);
+}
+
+/* Mensagem quando a pesquisa não dá resultados */
+.sem-resultados {
+    max-width: 500px;
+    margin: 30px auto 0;
+    padding: 25px;
+    border-radius: 12px;
+    background-color: var(--bege);
 }
