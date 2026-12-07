@@ -480,3 +480,67 @@ h2 {
 .caixa-sobre ul {
     list-style-position: inside;
 }
+
+
+/* ===== Página inicial ===== */
+
+/* Fundos alternados entre secções:
+   apresentação (verde-claro) → categorias (branco) → receitas (creme) */
+#categorias {
+    background-color: var(--branco);
+}
+
+#receitas {
+    background-color: var(--creme);
+}
+
+/* Botões lado a lado na apresentação */
+.botoes-apresentacao {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.botoes-apresentacao .botao-receita {
+    margin-top: 0;
+}
+
+/* Botão secundário: só com contorno, para não competir com o principal */
+.botao-secundario {
+    display: inline-block;
+    padding: 12px 23px;
+    border: 2px solid var(--laranja);
+    border-radius: 8px;
+    color: var(--laranja);
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.botao-secundario:hover {
+    background-color: var(--laranja);
+    color: var(--branco);
+}
+
+/* Etiquetas dos cartões (tempo e preço) */
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.etiqueta {
+    padding: 3px 12px;
+    border-radius: 20px;
+    background-color: var(--verde-claro);
+    color: var(--verde-escuro);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Botão por baixo das receitas em destaque */
+.botao-ver-todas {
+    margin-top: 40px;
+}
