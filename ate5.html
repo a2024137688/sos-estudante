@@ -7,20 +7,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Receitas até 5 € - SOS Estudante</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="img/logo.png" type="image/png">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/menu.js" defer></script>
 </head>
 
 <body>
 
-    <header>
-        <h1>SOS Estudante</h1>
+    <header class="cabecalho">
+        <div class="cabecalho-conteudo">
 
-        <nav>
-            <a href="index.html">Início</a>
-            <a href="receitas.html">Receitas</a>
-            <a href="receitas.html#categorias" class="ativo" aria-current="page">Categorias</a>
-            <a href="sobre.html">Sobre o projeto</a>
-        </nav>
+            <!-- Logo: leva sempre à página inicial -->
+            <a href="index.html" class="logo">
+                <img src="img/logo.png" alt="" width="46" height="46">
+                <span>SOS Estudante</span>
+            </a>
+
+            <!-- Botão do menu: só aparece no telemóvel (js/menu.js) -->
+            <button type="button" id="menu-botao" class="menu-botao"
+                    aria-expanded="false" aria-controls="menu-principal">
+                Menu
+            </button>
+
+            <!-- Menu: a classe "ativo" destaca a página onde estamos -->
+            <nav id="menu-principal" aria-label="Principal">
+                <a href="index.html">Início</a>
+                <a href="receitas.html">Receitas</a>
+                <a href="receitas.html#categorias" class="ativo" aria-current="page">Categorias</a>
+                <a href="sobre.html">Sobre o projeto</a>
+            </nav>
+
+        </div>
     </header>
 
     <main>
@@ -102,8 +122,12 @@
 
     </main>
 
-    <footer>
-        <p>SOS Estudante - Receitas Universitárias</p>
+    <footer class="rodape">
+        <p class="rodape-titulo">SOS Estudante</p>
+        <p>
+            Receitas simples, rápidas e económicas
+            para sobreviver à vida universitária.
+        </p>
     </footer>
 
 </body>
