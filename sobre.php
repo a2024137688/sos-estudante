@@ -1,0 +1,102 @@
+<?php
+// Página "Sobre o projeto" (sobre.php)
+// Não usa a base de dados: só precisa do cabeçalho e do rodapé partilhados.
+
+// Link do menu que fica em destaque (usado no inc/header.php)
+$paginaAtual = 'sobre';
+?>
+<!DOCTYPE php?>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre o projeto - SOS Estudante</title>
+    <meta name="description" content="Conhece o SOS Estudante, um projeto de receitas económicas criado por estudantes do ISCAC.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="img/logo.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/menu.js" defer></script>
+</head>
+
+<body>
+
+<?php require __DIR__ . '/inc/header.php'; ?>
+
+    <main>
+
+        <!-- Apresentação da página -->
+        <section class="apresentacao">
+            <h1>Sobre o SOS Estudante</h1>
+
+            <p>
+                Receitas simples, rápidas e económicas
+                para estudantes universitários.
+            </p>
+        </section>
+
+        <!-- Propósito do site -->
+        <section class="caixa-sobre">
+            <h2>Porque criámos este site?</h2>
+
+            <p>
+                Quem nunca chegou a casa depois de um dia de aulas, abriu o
+                frigorífico e percebeu que não tinha nada descongelado nem
+                nada pensado para o jantar? Foi exatamente isso que nos
+                aconteceu, vezes sem conta, ao longo do nosso percurso
+                universitário.
+            </p>
+
+            <p>
+                O SOS Estudante nasceu dessa necessidade: ter sempre à mão
+                ideias para almoços e jantares que se fazem com o que há na
+                despensa, sem gastar muito dinheiro e sem perder horas na
+                cozinha.
+            </p>
+
+            <p>
+                Aqui não vais encontrar receitas complicadas nem ingredientes
+                difíceis de arranjar. Só refeições simples, pensadas para a
+                vida real de quem estuda, trabalha e ainda tem de se lembrar
+                de comer.
+            </p>
+        </section>
+
+        <!-- O que se encontra no site -->
+        <section class="caixa-sobre">
+            <h2>O que vais encontrar</h2>
+
+            <ul>
+                <li>Receitas até 5 €</li>
+                <li>Refeições prontas em 15 minutos</li>
+                <li>Receitas sem forno</li>
+                <li>Ideias para o fim do mês</li>
+            </ul>
+        </section>
+
+        <!-- Equipa -->
+        <section class="caixa-sobre">
+            <h2>Quem somos</h2>
+
+            <p>
+                Somos a Eduarda Correia e a Iris Antunes, estudantes do
+                3.º ano de Ciência de Dados para a Gestão. Tal como muitos
+                estudantes, também já passámos pelo dilema diário do
+                "o que é que vou comer hoje?", e decidimos transformar
+                esse problema num projeto.
+            </p>
+
+            <p>
+                Projeto desenvolvido para a unidade curricular de
+                Desenvolvimento da Web, ISCAC.
+            </p>
+        </section>
+
+    </main>
+
+<?php require __DIR__ . '/inc/footer.php'; ?>
+
+</body>
+</html>
