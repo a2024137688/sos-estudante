@@ -169,6 +169,13 @@ main section:first-child {
     padding: 100px 20px;
 }
 
+/* Título principal de cada página */
+h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: var(--verde-escuro);
+}
+
 h2 {
     font-size: 28px;
     margin-bottom: 20px;
@@ -199,6 +206,10 @@ h2 {
 
     main section {
         padding: 40px 15px;
+    }
+
+    h1 {
+        font-size: 26px;
     }
 
     h2 {
@@ -396,7 +407,7 @@ h2 {
     text-align: center;
 }
 
-.apresentacao h2 {
+.apresentacao h1 {
     font-size: 38px;
     color: var(--verde-escuro);
     margin-bottom: 20px;
@@ -414,7 +425,7 @@ h2 {
         padding: 60px 20px;
     }
 
-    .apresentacao h2 {
+    .apresentacao h1 {
         font-size: 28px;
     }
 
