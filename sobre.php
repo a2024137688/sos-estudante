@@ -1,6 +1,18 @@
 <?php
 // Página "Sobre o projeto" (sobre.php)
-// Não usa a base de dados: só precisa do cabeçalho e do rodapé partilhados.
+// Usa a base de dados para mostrar as categorias e o número de receitas de cada uma.
+
+require __DIR__ . '/bd/ligacao.php';
+
+// Categorias com o número de receitas de cada uma.
+// LEFT JOIN: uma categoria sem receitas também aparece, com total 0.
+$categorias = $bd->query('
+    SELECT c.codigo, c.nome, c.descricao, COUNT(rc.receita_id) AS total
+      FROM categorias c
+      LEFT JOIN receita_categoria rc ON rc.categoria_id = c.id
+     GROUP BY c.id
+     ORDER BY c.id
+')->fetchAll();
 
 // Link do menu que fica em destaque (usado no inc/header.php)
 $paginaAtual = 'sobre';
@@ -101,15 +113,20 @@ $paginaAtual = 'sobre';
         </section>
 
         <!-- O que se encontra no site -->
-        <section class="caixa-sobre">
+        <section class="encontrar">
             <h2>O que vais encontrar</h2>
 
-            <ul>
-                <li>Receitas até 5 €</li>
-                <li>Refeições prontas em 15 minutos</li>
-                <li>Receitas sem forno</li>
-                <li>Ideias para o fim do mês</li>
-            </ul>
+            <div class="grelha-categorias">
+                <?php foreach ($categorias as $cat): ?>
+                    <a href="receitas.php?categoria=<?= htmlspecialchars($cat['codigo']) ?>" class="cartao-categoria">
+                        <h3><?= htmlspecialchars($cat['nome']) ?></h3>
+                        <p><?= htmlspecialchars($cat['descricao']) ?></p>
+                        <span class="cartao-categoria-total">
+                            <?= $cat['total'] ?> <?= $cat['total'] == 1 ? 'receita' : 'receitas' ?>
+                        </span>
+                    </a>
+                <?php endforeach ?>
+            </div>
         </section>
 
         <!-- Equipa -->
