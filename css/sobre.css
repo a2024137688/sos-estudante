@@ -1,0 +1,41 @@
+/* ==========================================
+   CSS da página Sobre o projeto (sobre.php)
+   ========================================== */
+
+/* Cartão da missão: branco, com uma barra laranja à esquerda */
+.missao {
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem;
+    background-color: var(--branco);
+    border-left: 4px solid var(--laranja);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px var(--sombra);
+    text-align: left;
+}
+
+/* Pequeno rótulo por cima da frase */
+.apresentacao .missao-rotulo {
+    margin: 0 0 0.25rem;
+    color: var(--laranja-escuro);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* Frase da missão */
+.apresentacao .missao-texto {
+    max-width: none;
+    margin: 0;
+    color: var(--texto);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* No computador, o cartão fica mais espaçoso */
+@media (min-width: 768px) {
+    .missao {
+        padding: 1.5rem 2rem;
+    }
+}

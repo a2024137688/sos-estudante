@@ -18,6 +18,7 @@ $paginaAtual = 'sobre';
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="img/logo.png" type="image/png">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sobre.css">
     <script src="js/menu.js" defer></script>
 </head>
 
@@ -29,12 +30,16 @@ $paginaAtual = 'sobre';
 
         <!-- Apresentação da página -->
         <section class="apresentacao">
-            <h1>Sobre o SOS Estudante</h1>
+              <h1>Sobre o SOS Estudante</h1>
 
-            <p>
-                Receitas simples, rápidas e económicas
-                para estudantes universitários.
-            </p>
+            <!-- Missão do site, num cartão em destaque -->
+            <div class="missao">
+                <p class="missao-rotulo">A nossa missão</p>
+                <p class="missao-texto">
+                    Ajudar qualquer estudante a comer bem, gastar pouco
+                    e cozinhar sem complicações, mesmo no fim do mês.
+                </p>
+            </div>
         </section>
 
         <!-- Propósito do site -->
