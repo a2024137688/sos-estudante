@@ -69,6 +69,37 @@ $paginaAtual = 'sobre';
             </p>
         </section>
 
+        <!-- Como funciona: os 3 passos para usar o site -->
+        <section class="como-funciona">
+            <h2>Como funciona</h2>
+
+            <ol class="como-passos">
+                <li>
+                    <h3>Escolhe a categoria</h3>
+                    <p>
+                        Pouco dinheiro, pouco tempo ou sem forno?
+                        Escolhe a categoria que combina com o teu dia.
+                    </p>
+                </li>
+
+                <li>
+                    <h3>Vê a receita</h3>
+                    <p>
+                        Cada receita mostra o tempo, o custo, os ingredientes
+                        e o modo de preparação, passo a passo.
+                    </p>
+                </li>
+
+                <li>
+                    <h3>Cozinha e poupa</h3>
+                    <p>
+                        Segue os passos e aproveita as dicas económicas
+                        para gastar ainda menos.
+                    </p>
+                </li>
+            </ol>
+        </section>
+
         <!-- O que se encontra no site -->
         <section class="caixa-sobre">
             <h2>O que vais encontrar</h2>
