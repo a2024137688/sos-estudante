@@ -36,9 +36,14 @@ header {
     text-align: center;
 }
 
-header h1 {
+/* Nome do site no cabeçalho (liga à página inicial) */
+.logo {
+    display: inline-block;
     margin-bottom: 15px;
     font-size: 32px;
+    font-weight: bold;
+    color: var(--branco);
+    text-decoration: none;
 }
 
 nav {
@@ -74,6 +79,12 @@ main section {
 main section:first-child {
     background-color: var(--verde-claro);
     padding: 100px 20px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: var(--verde-escuro);
 }
 
 h2 {
@@ -134,7 +145,11 @@ footer {
 
 /* Adaptação a telemóveis */
 @media (max-width: 600px) {
-    header h1 {
+    .logo {
+        font-size: 26px;
+    }
+
+    h1 {
         font-size: 26px;
     }
 
@@ -303,7 +318,7 @@ footer {
     text-align: center;
 }
 
-.apresentacao h2 {
+.apresentacao h1 {
     font-size: 38px;
     color: var(--verde-escuro);
     margin-bottom: 20px;
@@ -321,7 +336,7 @@ footer {
         padding: 60px 20px;
     }
 
-    .apresentacao h2 {
+    .apresentacao h1 {
         font-size: 28px;
     }
 
