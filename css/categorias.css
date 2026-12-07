@@ -13,3 +13,8 @@
     border-radius: 1rem;
     margin-top: 1rem;
 }
+
+/* Botões das categorias no topo: espaço em relação à etiqueta de cima */
+.categorias-topo {
+    margin-top: 1.5rem;
+}
