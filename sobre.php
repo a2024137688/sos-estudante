@@ -130,18 +130,30 @@ $paginaAtual = 'sobre';
         </section>
 
         <!-- Equipa -->
-        <section class="caixa-sobre">
+        <section class="equipa">
             <h2>Quem somos</h2>
 
-            <p>
-                Somos a Eduarda Correia e a Iris Antunes, estudantes do
-                3.º ano de Ciência de Dados para a Gestão. Tal como muitos
-                estudantes, também já passámos pelo dilema diário do
-                "o que é que vou comer hoje?", e decidimos transformar
-                esse problema num projeto.
+            <p class="equipa-intro">
+                Tal como muitos estudantes, também já passámos pelo dilema diário
+                do «o que é que vou comer hoje?», e decidimos transformar esse
+                problema num projeto.
             </p>
 
-            <p>
+            <div class="grelha-equipa">
+                <article class="cartao-pessoa">
+                    <span class="iniciais" aria-hidden="true">EC</span>
+                    <h3>Eduarda Correia</h3>
+                    <p class="pessoa-curso">Ciência de Dados para a Gestão, 3.º ano</p>
+                </article>
+
+                <article class="cartao-pessoa">
+                    <span class="iniciais" aria-hidden="true">ÍA</span>
+                    <h3>Íris Antunes</h3>
+                    <p class="pessoa-curso">Ciência de Dados para a Gestão, 3.º ano</p>
+                </article>
+            </div>
+
+            <p class="equipa-nota">
                 Projeto desenvolvido para a unidade curricular de
                 Desenvolvimento da Web, ISCAC.
             </p>
