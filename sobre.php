@@ -54,31 +54,35 @@ $paginaAtual = 'sobre';
             </div>
         </section>
 
-        <!-- Propósito do site -->
-        <section class="caixa-sobre">
-            <h2>Porque criámos este site?</h2>
+        <!-- Propósito do site: logótipo ao lado do texto no computador -->
+        <section class="historia">
+            <div class="historia-conteudo">
+                <img src="img/logo-completo.png" alt="Logótipo do SOS Estudante: Receitas Universitárias"
+                    width="700" height="471" loading="lazy" class="historia-logo">
 
-            <p>
-                Quem nunca chegou a casa depois de um dia de aulas, abriu o
-                frigorífico e percebeu que não tinha nada descongelado nem
-                nada pensado para o jantar? Foi exatamente isso que nos
-                aconteceu, vezes sem conta, ao longo do nosso percurso
-                universitário.
-            </p>
+                <div class="historia-texto">
+                    <h2>Porque criámos este site?</h2>
 
-            <p>
-                O SOS Estudante nasceu dessa necessidade: ter sempre à mão
-                ideias para almoços e jantares que se fazem com o que há na
-                despensa, sem gastar muito dinheiro e sem perder horas na
-                cozinha.
-            </p>
+                    <p class="historia-destaque">
+                        Quem nunca chegou a casa depois de um dia de aulas, abriu o
+                        frigorífico e percebeu que não tinha nada pensado para o jantar?
+                    </p>
 
-            <p>
-                Aqui não vais encontrar receitas complicadas nem ingredientes
-                difíceis de arranjar. Só refeições simples, pensadas para a
-                vida real de quem estuda, trabalha e ainda tem de se lembrar
-                de comer.
-            </p>
+                    <p>
+                        Foi exatamente isso que nos aconteceu, vezes sem conta, ao longo
+                        do nosso percurso universitário. O SOS Estudante nasceu dessa
+                        necessidade: ter sempre à mão ideias para almoços e jantares que
+                        se fazem com o que há na despensa, sem gastar muito dinheiro e
+                        sem perder horas na cozinha.
+                    </p>
+
+                    <p>
+                        Aqui não vais encontrar receitas complicadas nem ingredientes
+                        difíceis de arranjar. Só refeições simples, pensadas para a vida
+                        real de quem estuda, trabalha e ainda tem de se lembrar de comer.
+                    </p>
+                </div>
+            </div>
         </section>
 
         <!-- Como funciona: os 3 passos para usar o site -->

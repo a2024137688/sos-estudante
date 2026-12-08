@@ -227,3 +227,58 @@
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+/* ===== Porque criámos este site? ===== */
+
+/* Logótipo e texto: um por cima do outro no telemóvel */
+.historia-conteudo {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+    max-width: var(--largura);
+    margin: 0 auto;
+}
+
+/* Logótipo inteiro, sem cortes, com largura limitada */
+.historia-logo {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* Texto alinhado à esquerda, mais fácil de ler */
+.historia-texto {
+    text-align: left;
+}
+
+.historia-texto h2 {
+    color: var(--verde-escuro);
+}
+
+.historia-texto p {
+    max-width: 60ch;
+    margin-bottom: 1rem;
+}
+
+/* A primeira frase, em destaque, com uma barra laranja à esquerda */
+.historia-texto .historia-destaque {
+    padding-left: 1rem;
+    border-left: 4px solid var(--laranja);
+    color: var(--verde-escuro);
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+
+/* No computador: logótipo à esquerda (maior), texto à direita */
+@media (min-width: 768px) {
+    .historia-conteudo {
+        grid-template-columns: 2fr 3fr;
+        gap: 3rem;
+    }
+
+    .historia-logo {
+        max-width: 420px;
+    }
+}
