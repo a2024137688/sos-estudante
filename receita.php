@@ -11,7 +11,13 @@ $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 //    assim ninguém consegue "injetar" SQL pelo endereço.
 $receita = false;
 if ($id) {
-    $consulta = $bd->prepare('SELECT * FROM receitas WHERE id = ?');
+    // LEFT JOIN: junta o nome de quem publicou (fica NULL nas receitas do site)
+    $consulta = $bd->prepare(
+        'SELECT r.*, u.nome AS autor
+           FROM receitas r
+           LEFT JOIN utilizadores u ON u.id = r.utilizador_id
+          WHERE r.id = ?'
+    );    
     $consulta->execute([$id]);
     $receita = $consulta->fetch();
 }
@@ -90,6 +96,11 @@ $paginaAtual = 'receitas';
                 <div class="receita-info">
 
                     <h1><?= htmlspecialchars($receita['nome']) ?></h1>
+                    
+                    <!-- Só nas receitas publicadas por utilizadores -->
+                    <?php if ($receita['autor']): ?>
+                        <p class="autor">Publicada por <strong><?= htmlspecialchars($receita['autor']) ?></strong></p>
+                    <?php endif ?>
 
                     <!-- Informação rápida em etiquetas -->
                     <p class="etiquetas">

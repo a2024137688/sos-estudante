@@ -1,7 +1,7 @@
 <?php
 // As minhas receitas (minhas-receitas.php)
-// Página pessoal de quem entrou: as receitas que guardou nos favoritos.
-// (Na Etapa 4 junta-se aqui também as receitas que publicou.)
+// Página pessoal de quem entrou: as receitas que publicou
+// e as que guardou nos favoritos.
 
 require __DIR__ . '/inc/sessao.php';
 
@@ -21,6 +21,11 @@ $consulta = $bd->prepare(
 );
 $consulta->execute([$utilizador['id']]);
 $favoritas = $consulta->fetchAll();
+
+// Receitas que este utilizador publicou, das mais recentes para as mais antigas
+$consulta = $bd->prepare('SELECT * FROM receitas WHERE utilizador_id = ? ORDER BY criada_em DESC, id DESC');
+$consulta->execute([$utilizador['id']]);
+$publicadas = $consulta->fetchAll();
 
 $paginaAtual = 'minhas';
 ?>
@@ -46,7 +51,49 @@ $paginaAtual = 'minhas';
         <!-- Apresentação -->
         <section>
             <h1>As minhas receitas</h1>
-            <p>Olá, <?= htmlspecialchars($utilizador['nome']) ?>! Aqui ficam as receitas que guardaste.</p>
+            <p>Olá, <?= htmlspecialchars($utilizador['nome']) ?>! Aqui ficam as receitas que publicaste e as que guardaste.</p>
+        </section>
+
+        <!-- Receitas publicadas por este utilizador -->
+        <section id="publicadas">
+
+            <h2>Receitas que publiquei</h2>
+            <p><?= count($publicadas) ?> receitas</p>
+
+            <a href="nova-receita.php" class="botao-receita">Publicar uma receita</a>
+
+            <div class="grupo-receitas">
+
+                <?php foreach ($publicadas as $receita): ?>
+                    <article class="cartao-receita">
+
+                        <img src="img/<?= htmlspecialchars($receita['imagem']) ?>"
+                             alt="<?= htmlspecialchars($receita['imagem_alt']) ?>"
+                             class="imagem-cartao">
+
+                        <h3><?= htmlspecialchars($receita['nome']) ?></h3>
+
+                        <p class="etiquetas">
+                            <span class="etiqueta"><?= $receita['tempo'] ?> min</span>
+                            <span class="etiqueta"><?= number_format($receita['preco'], 2, ',', '') ?> €</span>
+                        </p>
+
+                        <a href="receita.php?id=<?= $receita['id'] ?>" class="botao-receita">
+                            Ver receita
+                        </a>
+
+                        <!-- Apagar: pede confirmação antes de enviar -->
+                        <form action="apagar-receita.php" method="post" class="form-remover"
+                              onsubmit="return confirm('Apagar esta receita? Não dá para desfazer.');">
+                            <input type="hidden" name="receita_id" value="<?= $receita['id'] ?>">
+                            <button type="submit">Apagar receita</button>
+                        </form>
+
+                    </article>
+                <?php endforeach ?>
+
+            </div>
+
         </section>
 
         <!-- Receitas guardadas nos favoritos -->
