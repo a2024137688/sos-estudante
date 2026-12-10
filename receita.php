@@ -42,9 +42,18 @@ $consulta = $bd->prepare(
 $consulta->execute([$id, 'sem-forno']);
 $semForno = $consulta->fetchColumn() > 0;
 
+// 6. Esta receita já está nos favoritos de quem entrou?
+$guardada = false;
+if ($utilizador) {
+    $consulta = $bd->prepare('SELECT 1 FROM favoritos WHERE utilizador_id = ? AND receita_id = ?');
+    $consulta->execute([$utilizador['id'], $id]);
+    $guardada = (bool) $consulta->fetch();
+}
+
 // Link do menu que fica em destaque
 $paginaAtual = 'receitas';
 ?>
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -91,7 +100,24 @@ $paginaAtual = 'receitas';
                             <span class="etiqueta">Sem forno</span>
                         <?php endif ?>
                     </p>
-
+                    <!-- Guardar nos favoritos -->
+                    <?php if ($utilizador): ?>
+                        <!-- Com sessão: botão que guarda ou tira dos favoritos (favorito.php) -->
+                        <form action="favorito.php" method="post">
+                            <input type="hidden" name="receita_id" value="<?= $receita['id'] ?>">
+                            <button type="submit"
+                                    class="botao-favorito<?= $guardada ? ' guardada' : '' ?>"
+                                    aria-pressed="<?= $guardada ? 'true' : 'false' ?>">
+                                <?= $guardada ? 'Guardada nos favoritos' : 'Guardar nos favoritos' ?>
+                            </button>
+                        </form>
+                    <?php else: ?>
+                        <!-- Sem sessão: leva a entrar e depois volta a esta receita -->
+                        <a href="entrar.php?voltar=<?= urlencode('receita.php?id=' . $receita['id']) ?>"
+                           class="botao-favorito">
+                            Entra para guardar esta receita
+                        </a>
+                    <?php endif ?>
                     <!-- Caixa dos ingredientes -->
                     <div class="receita-ingredientes">
                         <h2>Ingredientes</h2>
