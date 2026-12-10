@@ -1,11 +1,12 @@
 <?php
 // Cabeçalho do site, partilhado por todas as páginas PHP.
 // Cada página escolhe qual o link do menu que fica em destaque, ANTES do require:
-//   $paginaAtual = 'inicio';     (ou 'receitas', 'categorias', 'sobre')
+//   $paginaAtual = 'inicio';     (ou 'receitas', 'categorias', 'sobre', 'entrar')
 //   require __DIR__ . '/inc/header.php';
+// O $utilizador vem do inc/sessao.php (null se ninguém entrou).
 
-// Se a página não definiu $paginaAtual, nenhum link fica em destaque
 $paginaAtual = $paginaAtual ?? '';
+$utilizador  = $utilizador ?? null;
 
 // Devolve os atributos do link ativo, ou nada se não for a página atual
 function destaque(string $pagina, string $paginaAtual): string
@@ -34,6 +35,19 @@ function destaque(string $pagina, string $paginaAtual): string
                 <a href="receitas.php"<?= destaque('receitas', $paginaAtual) ?>>Receitas</a>
                 <a href="receitas.php#categorias"<?= destaque('categorias', $paginaAtual) ?>>Categorias</a>
                 <a href="sobre.php"<?= destaque('sobre', $paginaAtual) ?>>Sobre o projeto</a>
+
+                <?php if ($utilizador): ?>
+                    <!-- Com sessão iniciada: nome do utilizador e botão para sair.
+                         Sair é um formulário POST (como no admin do professor),
+                         para não se sair só por abrir um link. -->
+                    <span class="menu-utilizador">Olá, <?= htmlspecialchars($utilizador['nome']) ?></span>
+                    <form action="sair.php" method="post" class="menu-sair">
+                        <button type="submit">Sair</button>
+                    </form>
+                <?php else: ?>
+                    <!-- Sem sessão: botão para entrar -->
+                    <a href="entrar.php" class="menu-entrar<?= $paginaAtual === 'entrar' ? ' ativo' : '' ?>">Entrar</a>
+                <?php endif ?>
             </nav>
 
         </div>

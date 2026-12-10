@@ -2,7 +2,7 @@
 // Página de uma receita (receita.php?id=1)
 // Uma só página para TODAS as receitas: o id no endereço diz qual mostrar.
 
-require __DIR__ . '/bd/ligacao.php';
+require __DIR__ . '/inc/sessao.php';
 
 // 1. Ler o id do endereço (?id=1). Se não for um número válido, fica false.
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);

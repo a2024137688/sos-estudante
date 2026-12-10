@@ -702,3 +702,121 @@ main section.receita-topo {
     color: var(--branco);
     font-weight: 700;
 }
+
+
+/* ===== Contas: entrar e criar conta ===== */
+
+/* Link "Entrar" do menu, em forma de botão */
+#menu-principal a.menu-entrar {
+    padding: 6px 18px;
+    border: 2px solid var(--amarelo);
+    border-radius: 30px;
+    color: var(--amarelo);
+}
+
+#menu-principal a.menu-entrar:hover,
+#menu-principal a.menu-entrar.ativo {
+    background-color: var(--amarelo);
+    color: var(--verde-escuro);
+}
+
+/* "Olá, nome" no menu */
+.menu-utilizador {
+    color: var(--amarelo);
+    font-weight: 500;
+}
+
+/* Botão "Sair": parece um link do menu, mas é um botão de formulário */
+.menu-sair button {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--branco);
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.menu-sair button:hover {
+    color: var(--amarelo);
+}
+
+#menu-principal {
+    align-items: center;
+}
+
+/* Página com um formulário ao centro */
+main section.pagina-formulario {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    background: none;
+}
+
+/* Caixa branca do formulário */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 25px;
+    padding: 30px;
+    background-color: var(--branco);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px var(--sombra);
+    text-align: left;
+}
+
+.formulario label {
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--cinzento);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
+    outline: none;
+    border-color: var(--verde-escuro);
+}
+
+.formulario button {
+    margin-top: 20px;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Mensagem de erro geral, por cima do formulário */
+.formulario-erro {
+    padding: 12px 15px;
+    border-radius: 8px;
+    background-color: #fbe9e4;
+    color: var(--laranja-escuro);
+    font-weight: 500;
+}
+
+/* Mensagem de erro de um campo, por baixo dele */
+.campo-erro {
+    color: var(--laranja-escuro);
+    font-size: 14px;
+}
+
+.formulario-rodape {
+    margin-top: 20px;
+}
+
+.formulario-rodape a {
+    color: var(--laranja);
+    font-weight: 500;
+}

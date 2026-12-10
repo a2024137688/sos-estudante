@@ -5,7 +5,7 @@
 //   receitas.php?categoria=ate5      → só as receitas da categoria "Até 5 €"
 // Substitui o receitas.html e as quatro páginas das categorias.
 
-require __DIR__ . '/bd/ligacao.php';
+require __DIR__ . '/inc/sessao.php';
 
 // 1. Todas as categorias, para os botões em pílula
 $categorias = $bd->query('SELECT * FROM categorias ORDER BY id')->fetchAll();
