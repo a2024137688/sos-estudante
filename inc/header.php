@@ -40,8 +40,8 @@ function destaque(string $pagina, string $paginaAtual): string
                     <!-- Com sessão iniciada: nome do utilizador e botão para sair.
                          Sair é um formulário POST (como no admin do professor),
                          para não se sair só por abrir um link. -->
-                    <span class="menu-utilizador">Olá, <?= htmlspecialchars($utilizador['nome']) ?></span>
-                    <form action="sair.php" method="post" class="menu-sair">
+                        <a href="minhas-receitas.php"<?= destaque('minhas', $paginaAtual) ?>>As minhas receitas</a>
+                        <form action="sair.php" method="post" class="menu-sair">
                         <button type="submit">Sair</button>
                     </form>
                 <?php else: ?>
