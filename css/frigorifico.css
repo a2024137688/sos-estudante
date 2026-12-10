@@ -89,3 +89,21 @@
     color: var(--verde-escuro);
     font-weight: 500;
 }
+
+/* Resultados */
+.frigorifico-resultados {
+    background-color: var(--verde-claro);
+}
+
+/* "Tens tudo!" ou "Falta: ..." em cada cartão */
+.frigorifico-estado {
+    margin: 0.75rem 0 0;
+    color: var(--laranja-escuro);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.frigorifico-estado.completo {
+    color: var(--verde-escuro);
+    font-weight: 700;
+}

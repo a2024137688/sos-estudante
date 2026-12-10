@@ -1,7 +1,7 @@
 <?php
 // Página "O que tenho no frigorífico?" (frigorifico.php)
 
-require __DIR__ . '/bd/ligacao.php';
+require __DIR__ . '/inc/sessao.php';
 
 // 1. Os alimentos que se podem marcar, organizados por grupos.
 
@@ -47,6 +47,59 @@ $grupos = [
 
 // 2. Os alimentos que o utilizador marcou (vêm do endereço: ?tenho[]=atum&tenho[]=massa)
 $tenho = $_GET['tenho'] ?? [];
+
+// Juntar os alimentos de todos os grupos numa só lista: código => alimento
+$alimentos = [];
+foreach ($grupos as $lista) {
+    $alimentos = $alimentos + $lista;
+}
+
+// Aceitar só códigos que existem na lista (ignora valores inventados no endereço)
+$tenho = array_values(array_intersect((array) $tenho, array_keys($alimentos)));
+
+// 3. Procurar as receitas que usam pelo menos um dos alimentos marcados
+$resultados = [];
+
+if (count($tenho) > 0) {
+    $receitas = $bd->query('SELECT id, nome, tempo, preco, imagem, imagem_alt FROM receitas')->fetchAll();
+
+    // Consulta preparada: a mesma consulta, repetida para cada receita
+    $consulta = $bd->prepare('SELECT texto FROM ingredientes WHERE receita_id = ?');
+
+    foreach ($receitas as $receita) {
+        $consulta->execute([$receita['id']]);
+
+        // Todos os ingredientes da receita num só texto, em minúsculas
+        $texto = mb_strtolower(implode(' | ', $consulta->fetchAll(PDO::FETCH_COLUMN)));
+
+        // Que alimentos da lista aparecem nos ingredientes desta receita?
+        $usa = [];
+        foreach ($alimentos as $codigo => $alimento) {
+            foreach ($alimento['palavras'] as $palavra) {
+                if (str_contains($texto, $palavra)) {
+                    $usa[] = $codigo;
+                    break;
+                }
+            }
+        }
+
+        $tens  = array_intersect($usa, $tenho);   // os que a receita usa e tu tens
+        $falta = array_diff($usa, $tenho);        // os que a receita usa e tu não tens
+
+        if (count($tens) > 0) {
+            $receita['tens']  = $tens;
+            $receita['falta'] = $falta;
+            $resultados[] = $receita;
+        }
+    }
+
+    // Ordenar: primeiro as que têm menos coisas em falta;
+    // em caso de empate, as que usam mais alimentos dos que tens
+    usort($resultados, function ($a, $b) {
+        return count($a['falta']) <=> count($b['falta'])
+            ?: count($b['tens']) <=> count($a['tens']);
+    });
+}
 
 // Link do menu que fica em destaque (usado no inc/header.php)
 $paginaAtual = 'frigorifico';
@@ -113,8 +166,60 @@ $paginaAtual = 'frigorifico';
             </form>
         </section>
 
-        <!-- RESULTADOS: entram aqui no passo F2 -->
+        <!-- Resultados: só aparecem depois de se carregar em "Mostrar receitas" -->
+        <?php if (count($tenho) > 0): ?>
+            <section id="resultados" class="frigorifico-resultados">
+                <h2>Receitas que podes fazer</h2>
 
+                <?php if (count($resultados) === 0): ?>
+                    <p>Nenhuma receita usa esses ingredientes. Experimenta marcar mais alguns.</p>
+                <?php else: ?>
+                    <p>
+                        <?= count($resultados) ?> <?= count($resultados) === 1 ? 'receita usa' : 'receitas usam' ?>
+                        pelo menos um dos teus ingredientes.
+                    </p>
+
+                    <div class="grupo-receitas">
+                        <?php foreach ($resultados as $receita): ?>
+                            <article class="cartao-receita">
+
+                                <img src="img/<?= htmlspecialchars($receita['imagem']) ?>"
+                                     alt="<?= htmlspecialchars($receita['imagem_alt']) ?>"
+                                     class="imagem-cartao">
+
+                                <h3><?= htmlspecialchars($receita['nome']) ?></h3>
+
+                                <p class="etiquetas">
+                                    <span class="etiqueta"><?= $receita['tempo'] ?> min</span>
+                                    <span class="etiqueta"><?= number_format($receita['preco'], 2, ',', '') ?> €</span>
+                                </p>
+
+                                <!-- O que falta para fazer esta receita -->
+                                <?php if (count($receita['falta']) === 0): ?>
+                                    <p class="frigorifico-estado completo">Tens tudo!</p>
+                                <?php else: ?>
+                                    <p class="frigorifico-estado">
+                                        Falta:
+                                        <?php
+                                        $nomes = [];
+                                        foreach ($receita['falta'] as $codigo) {
+                                            $nomes[] = mb_strtolower($alimentos[$codigo]['nome']);
+                                        }
+                                        echo htmlspecialchars(implode(', ', $nomes));
+                                        ?>
+                                    </p>
+                                <?php endif ?>
+
+                                <a href="receita.php?id=<?= $receita['id'] ?>" class="botao-receita">
+                                    Ver receita
+                                </a>
+
+                            </article>
+                        <?php endforeach ?>
+                    </div>
+                <?php endif ?>
+            </section>
+        <?php endif ?>
     </main>
 
 <?php require __DIR__ . '/inc/footer.php'; ?>
