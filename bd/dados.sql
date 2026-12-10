@@ -274,3 +274,19 @@ INSERT INTO receita_categoria (receita_id, categoria_id) VALUES
   (13, 1), (13, 2), (13, 3), (13, 4),   -- Ovos Mexidos com Cogumelos
   (14, 1), (14, 2), (14, 3), (14, 4),   -- Panquecas de Banana e Aveia
   (15, 1), (15, 2), (15, 3), (15, 4);   -- Salada de Atum com Feijão-Frade
+
+  
+-- =====================================================================
+-- Utilizadores de teste e receitas guardadas
+-- =====================================================================
+
+-- A palavra-passe dos dois é "sos12345". Na base fica só o hash, criado com:
+--   php -r "echo password_hash('sos12345', PASSWORD_DEFAULT);"
+INSERT INTO utilizadores (id, nome, email, palavra_passe) VALUES
+  (1, 'iris', 'iris@exemplo.pt', '$2y$10$6I74OIceZ5XNR0HDrscVk.yv3Ki2z.XCIchnojhKTzTL.TSEgkLyO'),
+  (2, 'eduarda', 'eduarda@exemplo.pt', '$2y$10$YFkA3gwxx/VueoGY/93xS.cybUjski9W7XCrtUlbYKB299iNWslHG');
+
+-- Receitas que cada uma já guardou nos favoritos
+INSERT INTO favoritos (utilizador_id, receita_id) VALUES
+  (1, 1), (1, 6), (1, 14),   -- iris: Massa de Atum, Chili de Feijão, Panquecas
+  (2, 2), (2, 10);           -- eduarda: Wrap de Frango, Caril de Grão

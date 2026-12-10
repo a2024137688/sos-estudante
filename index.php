@@ -2,7 +2,7 @@
 // Página inicial (index.php)
 // Vai buscar à base de dados as receitas em destaque e uma receita ao calhas.
 
-require __DIR__ . '/bd/ligacao.php';
+require __DIR__ . '/inc/sessao.php';
 
 // Receitas em destaque: as que têm destaque = 1 na base de dados
 $destaques = $bd->query('SELECT * FROM receitas WHERE destaque = 1 ORDER BY id')->fetchAll();
