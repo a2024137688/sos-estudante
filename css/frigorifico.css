@@ -1,0 +1,91 @@
+/* ==========================================
+   CSS da página "O que tenho no frigorífico?" (frigorifico.php)
+   ========================================== */
+
+/* Caixa branca com o formulário */
+.frigorifico-form {
+    max-width: var(--largura);
+    margin: 0 auto;
+    padding: 1.5rem;
+    background-color: var(--branco);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px var(--sombra);
+    text-align: left;
+}
+
+/* Cada grupo de alimentos */
+.frigorifico-form fieldset {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border: none;
+}
+
+.frigorifico-form legend {
+    margin-bottom: 0.75rem;
+    color: var(--verde-escuro);
+    font-weight: 600;
+}
+
+/* Os alimentos de um grupo, lado a lado, passando para a linha seguinte */
+.frigorifico-opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Cada alimento é uma "pílula" com a caixa de marcar lá dentro */
+.frigorifico-opcao {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    border: 2px solid var(--verde-claro);
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.frigorifico-opcao:hover {
+    border-color: var(--verde-escuro);
+}
+
+/* A caixa de marcar fica com a cor do site */
+.frigorifico-opcao input {
+    accent-color: var(--verde-escuro);
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+/* Alimento marcado: a pílula fica preenchida */
+.frigorifico-opcao:has(input:checked) {
+    background-color: var(--verde-claro);
+    border-color: var(--verde-escuro);
+    color: var(--verde-escuro);
+    font-weight: 600;
+}
+
+.frigorifico-nota {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+}
+
+/* Botão "Mostrar receitas" e link "Limpar tudo" */
+.frigorifico-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* O botão usa o estilo .botao-receita da Íris; isto acerta o que é próprio de um <button> */
+.frigorifico-botoes button {
+    border: none;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.frigorifico-limpar {
+    color: var(--verde-escuro);
+    font-weight: 500;
+}
