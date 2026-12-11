@@ -47,6 +47,14 @@ if ($categoria) {
 $titulo    = $categoria ? 'Receitas: ' . $categoria['nome'] : 'Todas as receitas';
 $descricao = $categoria ? $categoria['descricao'] : 'Descobre receitas fáceis, rápidas e económicas para o teu dia a dia.';
 
+// 5. Fotografia da faixa do topo: uma para cada categoria, e outra para "Todas"
+$fotosTopo = [
+    'ate5'      => 'massa-atum.jpg',
+    'rapidas'   => 'omelete-legumes.jpg',
+    'sem-forno' => 'grao-chourico.jpg',
+    'fim-mes'   => 'sopa-legumes.jpg',
+];
+$fotoTopo = $fotosTopo[$categoria['codigo'] ?? ''] ?? 'esparguete-bolonhesa.jpg';
 // Link do menu em destaque: "Categorias" se houver categoria, senão "Receitas"
 $paginaAtual = $categoria ? 'categorias' : 'receitas';
 ?>
@@ -72,8 +80,10 @@ $paginaAtual = $categoria ? 'categorias' : 'receitas';
 
     <main>
 
-        <!-- Apresentação da página (muda conforme a categoria) -->
-        <section>
+        <!-- Apresentação da página, com fotografia de fundo (muda conforme a categoria) -->
+        <section class="faixa-foto">
+            <!-- Fotografia de fundo (decorativa, por isso alt vazio) -->
+            <img src="img/<?= $fotoTopo ?>" alt="" class="faixa-foto-imagem">
             <h1><?= htmlspecialchars($titulo) ?></h1>
             <p><?= htmlspecialchars($descricao) ?></p>
         </section>

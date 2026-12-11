@@ -41,8 +41,11 @@ $paginaAtual = 'categorias';
 
     <main>
 
-        <!-- Apresentação da página -->
-        <section>
+        <!-- Apresentação da página, com fotografia de fundo -->
+        <section class="faixa-foto">
+
+            <!-- Fotografia de fundo (decorativa, por isso alt vazio) -->
+            <img src="img/massa-atum.jpg" alt="" class="faixa-foto-imagem">
             <h1>Categorias</h1>
 
             <p>

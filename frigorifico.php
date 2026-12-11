@@ -125,8 +125,11 @@ $paginaAtual = 'frigorifico';
 
     <main>
 
-        <!-- Apresentação da página -->
-        <section>
+        <!-- Apresentação da página, com fotografia de fundo -->
+        <section class="faixa-foto">
+
+            <!-- Fotografia de fundo (decorativa, por isso alt vazio) -->
+            <img src="img/omelete-legumes.jpg" alt="" class="faixa-foto-imagem">
             <h1>O que tenho no frigorífico?</h1>
 
             <p>
