@@ -23,7 +23,7 @@ $paginaAtual = 'sobre';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sobre o projeto - SOS Estudante</title>
+    <title>Sobre nós - SOS Estudante</title>
     <meta name="description" content="Conhece o SOS Estudante, um projeto de receitas económicas criado por estudantes do ISCAC.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
