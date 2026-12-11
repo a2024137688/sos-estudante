@@ -1,7 +1,7 @@
 <?php
 // Cabeçalho do site, partilhado por todas as páginas PHP.
 // Cada página escolhe qual o link do menu que fica em destaque, ANTES do require:
-//   $paginaAtual = 'inicio';     (ou 'receitas', 'categorias', 'sobre', 'entrar')
+//   $paginaAtual = 'inicio';     (ou 'receitas', 'categorias', 'frigorifico', 'sobre', 'entrar')
 //   require __DIR__ . '/inc/header.php';
 // O $utilizador vem do inc/sessao.php (null se ninguém entrou).
 
@@ -34,6 +34,7 @@ function destaque(string $pagina, string $paginaAtual): string
                 <a href="index.php"<?= destaque('inicio', $paginaAtual) ?>>Início</a>
                 <a href="receitas.php"<?= destaque('receitas', $paginaAtual) ?>>Receitas</a>
                 <a href="receitas.php#categorias"<?= destaque('categorias', $paginaAtual) ?>>Categorias</a>
+                <a href="frigorifico.php"<?= destaque('frigorifico', $paginaAtual) ?>>O que tenho?</a>
                 <a href="sobre.php"<?= destaque('sobre', $paginaAtual) ?>>Sobre o projeto</a>
 
                 <?php if ($utilizador): ?>
