@@ -2,7 +2,7 @@
 // Página "Sobre o projeto" (sobre.php)
 // Usa a base de dados para mostrar as categorias e o número de receitas de cada uma.
 
-require __DIR__ . '/bd/ligacao.php';
+require __DIR__ . '/inc/sessao.php';
 
 // Categorias com o número de receitas de cada uma.
 // LEFT JOIN: uma categoria sem receitas também aparece, com total 0.
@@ -30,6 +30,7 @@ $paginaAtual = 'sobre';
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="img/logo.png" type="image/png">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/categorias.css">
     <link rel="stylesheet" href="css/sobre.css">
     <script src="js/menu.js" defer></script>
 </head>
