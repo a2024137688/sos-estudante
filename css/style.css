@@ -181,7 +181,7 @@ h2 {
     margin-bottom: 20px;
 }
 
-/* Sobre o projeto */
+/* Sobre nós */
 #sobre {
     background-color: var(--verde-claro);
 }
@@ -465,7 +465,7 @@ h2 {
 
 
 
-/* Caixas da página Sobre o projeto */
+/* Caixas da página Sobre nós */
 .caixa-sobre {
     background-color: var(--bege);
     max-width: 800px;

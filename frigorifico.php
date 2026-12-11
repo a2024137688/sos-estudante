@@ -70,13 +70,13 @@ if (count($tenho) > 0) {
         $consulta->execute([$receita['id']]);
 
         // Todos os ingredientes da receita num só texto, em minúsculas
-        $texto = mb_strtolower(implode(' | ', $consulta->fetchAll(PDO::FETCH_COLUMN)));
+        $texto = strtolower(implode(' | ', $consulta->fetchAll(PDO::FETCH_COLUMN)));
 
         // Que alimentos da lista aparecem nos ingredientes desta receita?
         $usa = [];
         foreach ($alimentos as $codigo => $alimento) {
             foreach ($alimento['palavras'] as $palavra) {
-                if (str_contains($texto, $palavra)) {
+                if (strpos($texto, $palavra) !== false) {
                     $usa[] = $codigo;
                     break;
                 }
@@ -203,7 +203,7 @@ $paginaAtual = 'frigorifico';
                                         <?php
                                         $nomes = [];
                                         foreach ($receita['falta'] as $codigo) {
-                                            $nomes[] = mb_strtolower($alimentos[$codigo]['nome']);
+                                            $nomes[] = strtolower($alimentos[$codigo]['nome']);
                                         }
                                         echo htmlspecialchars(implode(', ', $nomes));
                                         ?>

@@ -35,7 +35,7 @@ function destaque(string $pagina, string $paginaAtual): string
                 <a href="receitas.php"<?= destaque('receitas', $paginaAtual) ?>>Receitas</a>
                 <a href="categorias.php"<?= destaque('categorias', $paginaAtual) ?>>Categorias</a>
                 <a href="frigorifico.php"<?= destaque('frigorifico', $paginaAtual) ?>>O que tenho?</a>
-                <a href="sobre.php"<?= destaque('sobre', $paginaAtual) ?>>Sobre o projeto</a>
+                <a href="sobre.php"<?= destaque('sobre', $paginaAtual) ?>>Sobre nós</a>
 
                 <?php if ($utilizador): ?>
                     <!-- Com sessão iniciada: nome do utilizador e botão para sair.
