@@ -181,11 +181,6 @@ h2 {
     margin-bottom: 20px;
 }
 
-/* Sobre nós */
-#sobre {
-    background-color: var(--verde-claro);
-}
-
 /* Rodapé */
 .rodape {
     background-color: var(--verde-escuro);
@@ -271,29 +266,6 @@ h2 {
     padding: 30px;
 }
 
-/* Ingredientes da receita */
-.ingredientes {
-    background-color: var(--bege);
-    max-width: 800px;
-    margin: 30px auto;
-    padding: 30px;
-    border-radius: 12px;
-    text-align: center;
-}
-
-.ingredientes h2 {
-    color: var(--verde-escuro);
-    text-align: center;
-}
-
-.ingredientes ul {
-    padding-left: 25px;
-}
-
-.ingredientes li {
-    margin-bottom: 12px;
-}
-
 /* Modo de preparação */
 .preparacao {
     background-color: var(--verde-claro);
@@ -317,13 +289,11 @@ h2 {
     margin-bottom: 15px;
 }
 
-.ingredientes ul,
 .preparacao ol {
     list-style-position: inside;
     padding-left: 0;
 }
 
-.ingredientes li,
 .preparacao li {
     text-align: center;
 }
@@ -434,54 +404,6 @@ h2 {
         font-size: 16px;
     }
 }
-
-
-/* Categorias das receitas */
-#ate5,
-#rapidas,
-#sem-forno,
-#fim-mes {
-    background-color: var(--bege);
-    max-width: 900px;
-    margin: 30px auto;
-    padding: 40px 25px;
-    border-radius: 12px;
-    text-align: center;
-}
-
-#ate5 h2,
-#rapidas h2,
-#sem-forno h2,
-#fim-mes h2 {
-    color: var(--verde-escuro);
-}
-
-#ate5 p,
-#rapidas p,
-#sem-forno p,
-#fim-mes p {
-    margin-bottom: 20px;
-}
-
-
-
-/* Caixas da página Sobre nós */
-.caixa-sobre {
-    background-color: var(--bege);
-    max-width: 800px;
-    margin: 30px auto;
-    padding: 30px;
-    border-radius: 12px;
-}
-
-.caixa-sobre h2 {
-    color: var(--verde-escuro);
-}
-
-.caixa-sobre ul {
-    list-style-position: inside;
-}
-
 
 /* ===== Página inicial ===== */
 
@@ -718,12 +640,6 @@ main section.receita-topo {
 #menu-principal a.menu-entrar.ativo {
     background-color: var(--amarelo);
     color: var(--verde-escuro);
-}
-
-/* "Olá, nome" no menu */
-.menu-utilizador {
-    color: var(--amarelo);
-    font-weight: 500;
 }
 
 /* Botão "Sair": parece um link do menu, mas é um botão de formulário */
@@ -997,4 +913,12 @@ main section.faixa-foto p {
 
 .cartao-receita:hover .imagem-cartao {
     transform: scale(1.08);
+}
+
+
+/* No telemóvel, o "Sair" fica com o mesmo espaço que os outros links do menu */
+@media (max-width: 700px) {
+    .menu-sair button {
+        padding: 10px 0;
+    }
 }
